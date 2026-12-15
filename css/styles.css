@@ -495,3 +495,11 @@ body.hiIn .hpic img{transform:rotate(-3deg);opacity:1}
 #galNm span{will-change:transform,translate}
 .gal .galName .caps{translate:0 calc(var(--sunk,0) * 30px)}
 .gal .galName .caps{filter:opacity(calc(1 - var(--sunk,0)))}
+/* AI photo galleries: as big as they can be while both fit whole on one screen, side by side in the middle */
+@media (min-width:701px){
+  .grid.uni[data-set=ai] .carousel:nth-last-child(2),.grid.uni[data-set=ai] .carousel:last-child{grid-column:span 2;width:min(100%,calc((100svh - var(--aiRoom,205px)) * .8))}
+  .grid.uni[data-set=ai] .carousel:nth-last-child(2){justify-self:end}
+  .grid.uni[data-set=ai] .carousel:last-child{justify-self:start}
+}
+.vcard .vmore b,.pcard .vmore b,.carousel .vmore b{flex:none;white-space:nowrap}
+.carousel a.vmore:hover i{transform:translateX(5px)}

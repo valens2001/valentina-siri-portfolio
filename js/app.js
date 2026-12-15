@@ -44,13 +44,13 @@ function videoCard(it){
     media = `<video src="img/p/${esc(it.v)}" poster="img/p/${esc(it.v.replace(/\.\w+$/, "-poster.jpg"))}" controls playsinline preload="none"></video>`;
   }
   return `<div class="card vcard" data-ar="${w}/${h}"><div class="thumb${w > h ? " wide" : ""}" style="aspect-ratio:${w}/${h}">${media}</div>
-    <a class="vmore" href="${esc(more)}" aria-label="${esc(title)} — ${esc(UI[lang].more)}" title="${esc(UI[lang].more)}"><span>${esc(title)}</span><b class="vplus" aria-hidden="true"></b></a></div>`;
+    <a class="vmore" href="${esc(more)}" aria-label="${esc(title)} — ${esc(UI[lang].more)}" title="${esc(UI[lang].more)}"><span>${esc(title)}</span><b>${esc(UI[lang].seeProject)} <i aria-hidden="true">→</i></b></a></div>`;
 }
 /* a picture from a project, its title and a "+", opening that part of the project */
 function photoCard(it){
   return `<a class="card pcard" href="${esc(it.link)}" data-ar="4/3" aria-label="${esc(tr(it.t))}">
     <div class="thumb" style="aspect-ratio:4/3"><img src="img/p/${esc(it.ph)}" alt="" loading="lazy"></div>
-    <div class="vmore"><span>${esc(tr(it.t))}</span><b class="vplus" aria-hidden="true"></b></div></a>`;
+    <div class="vmore"><span>${esc(tr(it.t))}</span><b>${esc(UI[lang].seeProject)} <i aria-hidden="true">→</i></b></div></a>`;
 }
 /* a carousel of a project's photos: moves on by itself every few seconds, arrows to move it by hand */
 function carouselCard(it){
@@ -59,7 +59,7 @@ function carouselCard(it){
     <div class="thumb" style="aspect-ratio:4/5"><a class="ctrack" href="${esc(it.link)}" aria-label="${esc(tr(it.t))}">${pics}</a>
       <button class="cbtn prev" type="button" aria-label="${lang === "es" ? "Anterior" : "Previous"}">←</button>
       <button class="cbtn next" type="button" aria-label="${lang === "es" ? "Siguiente" : "Next"}">→</button></div>
-    <a class="vmore" href="${esc(it.link)}"><span>${esc(tr(it.t))}</span><b class="vplus" aria-hidden="true"></b></a></div>`;
+    <a class="vmore" href="${esc(it.link)}"><span>${esc(tr(it.t))}</span><b>${esc(UI[lang].seeProject)} <i aria-hidden="true">→</i></b></a></div>`;
 }
 function carGo(c, step){
   const tr8 = c.querySelector(".ctrack"), imgs = tr8.children;
