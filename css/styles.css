@@ -491,4 +491,4 @@ body.hiIn .hpic img{transform:rotate(-3deg);opacity:1}
 #galNm{color:#ededed;line-height:.74;padding-bottom:0;margin-bottom:-.012em}
 #galNm{padding-top:.22em;margin-top:-.22em} /* room for the tops of the i's inside the reveal mask */
 /* the foot of the name sinks below the gallery's edge, so the letters run straight into the light band (no photo showing in the gaps at the bottom of the letters) */
-#galNm{margin-bottom:-.13em}
+#galNm{margin-bottom:-.085em}
