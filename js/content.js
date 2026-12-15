@@ -68,9 +68,9 @@ const WORKS = [
    Pictures live in img/home/. gallery = the opening wall of pictures ([file, width, height]).
    gallery: the opening pictures (img/home/gal/<project>-<n>.jpg); the part of the name before "-" says which project it is,
      so two pictures of the same project never sit side by side.
-   hero: / starts a new line; a line that starts with # is in the bold sans, the others in the serif; *word* is in italics;
+   hero: / starts a new line (start a line with # to set it in the bold sans); *word* is in italics;
      word_word keeps two words together. [heart] puts that keyboard key (img/keys/heart.png) between the words;
-     [ai+ps] puts the "ai" key with the "ps" key tucked under it. Each line is sized to the same width.
+     [ai+ps] puts the "ai" key with the "ps" key tucked under it. The longest line spans the width.
      add .back to tuck it behind the letters (word^heart.tl.back). See keys below.
    SERVICES: the list on the home page; each one opens the Work page filtered by it (works carry the same keys in sv:[...]).
    pics = the pictures that show when the mouse is over the service.
@@ -125,14 +125,14 @@ const SERVICE_ITEMS = {
 };
 const HOME = {
   gallery: [["gal/crudda-1", 1138, 640], ["gal/crudda-2", 1142, 640], ["gal/crudda-3", 921, 640], ["gal/crudda-4", 1138, 640], ["gal/crudda-5", 1040, 640], ["gal/crudda-6", 1138, 640], ["gal/crudda-7", 762, 640], ["gal/crudda-8", 1216, 640], ["gal/crudda-9", 981, 640], ["gal/dosel-1", 717, 640], ["gal/dosel-2", 838, 640], ["gal/dosel-3", 1138, 640], ["gal/dosel-4", 1216, 640], ["gal/dosel-5", 671, 640], ["gal/dosel-6", 1138, 640], ["gal/franki-1", 1216, 640], ["gal/franki-2", 950, 640], ["gal/franki-3", 745, 640], ["gal/heytruffle-1", 1138, 640], ["gal/heytruffle-2", 612, 640], ["gal/heytruffle-3", 480, 640], ["gal/nexus-1", 512, 640], ["gal/nexus-2", 512, 640], ["gal/yafu-1", 1138, 640], ["gal/yafu-2", 1215, 640], ["gal/yafu-3", 697, 640], ["gal/yafu-4", 1216, 640], ["gal/yafu-5", 1215, 640]],
-  hero: {en:"#Hi, [heart] I'm [smile] Valen / and I'm a visual [ai+ps] designer", es:"#Hola, [heart] soy [smile] Valen / creativa y [ai+ps] diseñadora"},
+  hero: {en:"Hi, I'm [heart] Valen / and [smile] I'm a [ai+ps] visual designer", es:"Hola, [heart] soy [smile] Valen / creativa y [ai+ps] diseñadora"},
   /* the keyboard keys in the greeting (img/keys/<name>.png): size (1 = the size of the letters of its line) and how much each is turned, in degrees */
   keys: {heart:{s:1.3, r:-7}, smile:{s:1.25, r:8}, ai:{s:1.02, r:-6}, ps:{s:1, r:4}, cntrl:{s:1.1, r:-8}, z:{s:1, r:6}},
 };
 const FEATURED = [
   {img:"f-crudda", logo:"crudda", w:1200, h:675, t:"Crudda", s:{en:"Pistachio launch", es:"Lanzamiento Pistacho"}, url:"#p-crudda/pistacho"},
   {img:"f-heytruffle", logo:"heytruffle", w:1200, h:675, t:"Heytruffle", s:{en:"AI content creation & social media", es:"Creación de contenido con IA y redes sociales"}, url:"#p-heytruffle"},
-  {img:"f-yafu", logo:"yafu", w:1200, h:675, t:"YAFU", s:{en:"Visual identity", es:"Identidad visual"}, url:"#p-yafu"},
+  {img:"f-yafu", logo:"yafu", w:1200, h:675, t:"YAFU", s:{en:"Visual identity & creative direction", es:"Identidad visual y dirección creativa"}, url:"#p-yafu"},
   {img:"f-dosel", logo:"dosel", w:1200, h:1072, t:"Dosel", s:{en:"Board game design", es:"Diseño de juego de mesa"}, url:"#p-dosel"},
 ];
 

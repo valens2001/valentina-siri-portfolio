@@ -243,7 +243,7 @@ body.galTop .bar{opacity:0;transform:translate(-50%,-20px);pointer-events:none}
 .start:focus-visible{outline:2px solid var(--ink);outline-offset:4px}
 .gal.split .start{opacity:0;transform:translate(-50%,-50%) scale(.85)}
 /* 2. the greeting: as wide as the screen */
-.hi{position:relative;min-height:100svh;display:flex;align-items:center;justify-content:center;padding:var(--bar) 0 0;overflow:hidden}
+.hi{position:relative;min-height:0;display:flex;align-items:center;justify-content:center;padding:calc(var(--bar) + 9vh) 0 9vh;overflow:hidden}
 .hiT{margin:0;width:100%;text-align:center;font:400 100px/.96 var(--serif);letter-spacing:-.035em;transform-style:preserve-3d;will-change:transform}
 .hl{display:block;white-space:nowrap;width:max-content;margin:0 auto}
 .hiT.just{padding:0 max(6vw,20px)}

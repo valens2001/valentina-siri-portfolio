@@ -583,13 +583,14 @@ function renderHero(){
   }).join("");
   fitHero();
 }
-/* every line is sized to the same width (with margins at the sides); if that gets too tall for the screen, all shrink together */
+/* one size for every line, so the longest spans the width (with margins at the sides); if that gets too tall for the screen, it shrinks */
 function fitHero(){
   const lines = [...hiT.querySelectorAll(".hl")];
-  const vw = document.documentElement.clientWidth, W = vw - 2 * Math.max(vw * .07, 20);
+  const vw = document.documentElement.clientWidth, W = vw - 2 * Math.max(vw * .05, 18);
   lines.forEach(l => l.style.fontSize = "100px");
-  let sizes = lines.map(l => 100 * W / l.scrollWidth);
-  const tall = sizes.reduce((a, s) => a + s * .95, 0), room = innerHeight * .6;
+  const one = Math.min(...lines.map(l => 100 * W / l.scrollWidth)); // one size for all lines: the longest fills the width
+  let sizes = lines.map(() => one);
+  const tall = sizes.reduce((a, s) => a + s * 1.02, 0), room = innerHeight * .72;
   if (tall > room) sizes = sizes.map(s => s * room / tall);
   lines.forEach((l, k) => l.style.fontSize = sizes[k].toFixed(2) + "px");
 }
