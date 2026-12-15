@@ -131,7 +131,7 @@ const HOME = {
 };
 const FEATURED = [
   {img:"f-crudda", logo:"crudda", w:1200, h:675, t:"Crudda", s:{en:"Pistachio launch", es:"Lanzamiento Pistacho"}, url:"#p-crudda/pistacho"},
-  {img:"f-heytruffle", logo:"heytruffle", w:1200, h:675, t:"Heytruffle", s:{en:"AI content & social media", es:"Contenido con IA y redes"}, url:"#p-heytruffle"},
+  {img:"f-heytruffle", logo:"heytruffle", w:1200, h:675, t:"Heytruffle", s:{en:"AI content creation & social media", es:"Creación de contenido con IA y redes sociales"}, url:"#p-heytruffle"},
   {img:"f-yafu", logo:"yafu", w:1200, h:675, t:"YAFU", s:{en:"Visual identity", es:"Identidad visual"}, url:"#p-yafu"},
   {img:"f-dosel", logo:"dosel", w:1200, h:1072, t:"Dosel", s:{en:"Board game design", es:"Diseño de juego de mesa"}, url:"#p-dosel"},
 ];
