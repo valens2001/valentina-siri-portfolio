@@ -480,14 +480,9 @@ body.hiIn .kin img{transform:translate(-50%,-38%) rotate(var(--r));opacity:1}
   transform:scale(.3) rotate(-8deg);opacity:0;transition:transform 1s cubic-bezier(.3,1.4,.4,1),opacity .5s;transition-delay:.25s}
 body.hiIn .hpic img{transform:rotate(-3deg);opacity:1}
 /* the greeting sits on a white band, cut sharp against the black above and below */
-/* opening: the greeting sits over the moving pictures, which stay put (sticky) while the
-   services slide up over them on a black panel, and then the featured projects follow */
-.homev .gal{position:sticky;top:0;z-index:0}
-.homev .gal::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;
-  background:radial-gradient(120% 90% at 50% 50%,rgba(0,0,0,.7),rgba(0,0,0,.5) 70%,rgba(0,0,0,.4))}
-.gal .hi{position:absolute;inset:0;z-index:2;padding:0;background:none;color:#fff;min-height:0;pointer-events:none}
-.gal .hiT{text-shadow:0 .02em .25em rgba(0,0,0,.25)}
+/* the greeting: full screen, on light grey with black type (as ronilevi.com); it stays put (sticky)
+   while the services slide up over it on a black panel, and then the featured projects follow */
+.homev .hi{position:sticky;top:0;z-index:0;min-height:100svh;padding:var(--bar) 0 0;background:#ededed;color:#111}
 .homev .svc,.homev .feat{position:relative;z-index:1;background:var(--bg)}
-.homev .svc{border-radius:22px 22px 0 0;margin-top:-1px;box-shadow:0 -30px 60px rgba(0,0,0,.35);padding-top:8vh}
+.homev .svc{border-radius:22px 22px 0 0;margin-top:-1px;box-shadow:0 -30px 60px rgba(0,0,0,.18);padding-top:8vh}
 #contact{position:relative;z-index:1;background:var(--bg)}
-.galName{display:none}
