@@ -489,11 +489,4 @@ body.hiIn .hpic img{transform:rotate(-3deg);opacity:1}
 /* the name sits right on the bottom edge of the pictures, in the colour of the light band below, as if the band grew out of it */
 .galName{padding-bottom:0}
 #galNm{color:#ededed;line-height:.74;padding-bottom:0;margin-bottom:-.012em}
-/* the pictures melt into the light band below: a dark veil for the credit, then a fade to the band's colour,
-   solid along the foot of the name so it reads as one with the band (no gaps showing at the bottom of the letters) */
-.galName::before{display:none}
-.gal::before,.gal::after{content:"";position:absolute;left:0;right:0;bottom:0;z-index:1;pointer-events:none}
-.gal::before{height:70%;background:linear-gradient(to top,rgba(0,0,0,.55),rgba(0,0,0,.3) 45%,rgba(0,0,0,0))}
-.gal::after{height:calc(var(--nm, 200px) * .42);
-  background:linear-gradient(to top,#ededed 0,#ededed calc(var(--nm, 200px) * .1),rgba(237,237,237,.55) calc(var(--nm, 200px) * .2),rgba(237,237,237,0) 100%)}
-.galName{z-index:2}
+#galNm{padding-top:.22em;margin-top:-.22em} /* room for the tops of the i's inside the reveal mask */

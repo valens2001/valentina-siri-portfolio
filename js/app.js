@@ -560,7 +560,6 @@ function fitGalName(){
   b.style.fontSize = "100px";
   const w = b.scrollWidth, avail = b.parentElement.clientWidth;
   b.style.fontSize = (100 * avail / w).toFixed(2) + "px";
-  $("#gal").style.setProperty("--nm", b.style.fontSize); // the light fade at the bottom follows the size of the name
 }
 addEventListener("resize", fitGalName);
 document.fonts && document.fonts.ready.then(fitGalName);
