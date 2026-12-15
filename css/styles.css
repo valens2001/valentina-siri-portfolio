@@ -479,3 +479,5 @@ body.hiIn .kin img{transform:translate(-50%,-38%) rotate(var(--r));opacity:1}
 .hpic img{display:block;height:calc(var(--fs, 100px) * 1.05);width:auto;aspect-ratio:1.2;object-fit:cover;border-radius:calc(var(--fs, 100px) * .1);
   transform:scale(.3) rotate(-8deg);opacity:0;transition:transform 1s cubic-bezier(.3,1.4,.4,1),opacity .5s;transition-delay:.25s}
 body.hiIn .hpic img{transform:rotate(-3deg);opacity:1}
+/* the greeting sits on a white band, cut sharp against the black above and below */
+.hi{background:#f2f1ed;color:#0c0c0c}

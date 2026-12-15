@@ -586,7 +586,7 @@ function renderHero(){
 /* one size for every line, so the longest spans the width (with margins at the sides); if that gets too tall for the screen, it shrinks */
 function fitHero(){
   const lines = [...hiT.querySelectorAll(".hl")];
-  const vw = document.documentElement.clientWidth, W = vw - 2 * Math.max(vw * .05, 18);
+  const vw = document.documentElement.clientWidth, W = vw - 2 * Math.max(vw * .12, 22);
   lines.forEach(l => { l.style.fontSize = "100px"; l.style.width = ""; });
   const one = Math.min(...lines.map(l => 100 * W / l.scrollWidth)); // one size for all lines: the longest fills the width
   let sizes = lines.map(() => one);
