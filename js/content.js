@@ -125,7 +125,7 @@ const SERVICE_ITEMS = {
 };
 const HOME = {
   gallery: [["gal/crudda-1", 1138, 640], ["gal/crudda-2", 1142, 640], ["gal/crudda-3", 921, 640], ["gal/crudda-4", 1138, 640], ["gal/crudda-5", 1040, 640], ["gal/crudda-6", 1138, 640], ["gal/crudda-7", 762, 640], ["gal/crudda-8", 1216, 640], ["gal/crudda-9", 981, 640], ["gal/dosel-1", 717, 640], ["gal/dosel-2", 838, 640], ["gal/dosel-3", 1138, 640], ["gal/dosel-4", 1216, 640], ["gal/dosel-5", 671, 640], ["gal/dosel-6", 1138, 640], ["gal/franki-1", 1216, 640], ["gal/franki-2", 950, 640], ["gal/franki-3", 745, 640], ["gal/heytruffle-1", 1138, 640], ["gal/heytruffle-2", 612, 640], ["gal/heytruffle-3", 480, 640], ["gal/nexus-1", 512, 640], ["gal/nexus-2", 512, 640], ["gal/yafu-1", 1138, 640], ["gal/yafu-2", 1215, 640], ["gal/yafu-3", 697, 640], ["gal/yafu-4", 1216, 640], ["gal/yafu-5", 1215, 640]],
-  hero: {en:"Hi, I'm *Valen* and / I'm a visual *designer*", es:"Hola, soy *Valen*, / creativa_y *diseñadora*"},
+  hero: {en:"Hi, I'm *Valen* / and I'm a / Visual *designer*", es:"Hola, soy / *Valen*, Creativa / y *Diseñadora*"},
   heroPic: "", // a little photo above the greeting, e.g. "img/about.jpg"; empty = none
   /* the keyboard keys in the greeting (img/keys/<name>.png): size (1 = the size of the letters of its line) and how much each is turned, in degrees */
   keys: {heart:{s:1.3, r:-7}, smile:{s:1.25, r:8}, ai:{s:1.02, r:-6}, ps:{s:1, r:4}, cntrl:{s:1.1, r:-8}, z:{s:1, r:6}},
