@@ -567,9 +567,11 @@ addEventListener("resize", fitGalName);
   const nm = $("#galNm"), g = $("#gal");
   const sink = () => {
     if (!nm || document.body.dataset.view !== "home") return;
-    const T = Math.max(0, scrollY) / (innerHeight * .45) * 2.1, cl = v => Math.max(0, Math.min(1, v));
-    nm.querySelectorAll("span").forEach((s, k) => {
-      const p = cl(T - k * .06);
+    const r1 = g.querySelector(".gr"), start = r1 ? r1.offsetHeight : 0; // waits until the first row of pictures has gone by
+    const T = Math.max(0, scrollY - start) / (innerHeight * .45) * 2.1, cl = v => Math.max(0, Math.min(1, v));
+    const ls = [...nm.querySelectorAll("span")];
+    ls.forEach((s, k) => {
+      const p = cl(T - (ls.length - 1 - k) * .06); // from the last letter back to the first
       s.style.translate = p ? `0 ${(p * p * 1.05).toFixed(3)}em` : "";
     });
     g.style.setProperty("--sunk", cl((T - 1.55) / .45).toFixed(3));
