@@ -52,12 +52,44 @@ function photoCard(it){
     <div class="thumb" style="aspect-ratio:4/3"><img src="img/p/${esc(it.ph)}" alt="" loading="lazy"></div>
     <div class="vmore"><span>${esc(tr(it.t))}</span><b class="vplus" aria-hidden="true"></b></div></a>`;
 }
+/* a carousel of a project's photos: moves on by itself every few seconds, arrows to move it by hand */
+function carouselCard(it){
+  const pics = Array.from({length: it.n}, (_, k) => `<img src="img/ai/${esc(it.photos)}/${k + 1}.jpg" alt="" loading="lazy" width="1080" height="1350">`).join("");
+  return `<div class="card pcard carousel" data-ar="4/3" data-i="0">
+    <div class="thumb" style="aspect-ratio:4/3"><a class="ctrack" href="${esc(it.link)}" aria-label="${esc(tr(it.t))}">${pics}</a>
+      <button class="cbtn prev" type="button" aria-label="${lang === "es" ? "Anterior" : "Previous"}">←</button>
+      <button class="cbtn next" type="button" aria-label="${lang === "es" ? "Siguiente" : "Next"}">→</button></div>
+    <a class="vmore" href="${esc(it.link)}"><span>${esc(tr(it.t))}</span><b class="vplus" aria-hidden="true"></b></a></div>`;
+}
+function carGo(c, step){
+  const tr8 = c.querySelector(".ctrack"), imgs = tr8.children;
+  if (!imgs.length) return;
+  const w = imgs[0].getBoundingClientRect().width + 6;
+  const fit = Math.max(1, Math.floor((tr8.parentElement.clientWidth + 6) / w)); // how many show at once
+  const last = Math.max(0, imgs.length - fit);
+  let i = +c.dataset.i + step;
+  if (i > last) i = 0; else if (i < 0) i = last; // round and round
+  c.dataset.i = i;
+  tr8.style.transform = `translateX(${-i * w}px)`;
+}
+grid.addEventListener("click", e => {
+  const b = e.target.closest(".cbtn"); if (!b) return;
+  e.preventDefault();
+  const c = b.closest(".carousel"); c.dataset.t = Date.now(); // touched: wait a while before moving on by itself
+  carGo(c, b.classList.contains("next") ? 1 : -1);
+});
+setInterval(() => document.querySelectorAll("#grid .carousel").forEach(c => {
+  if (c.matches(":hover") || Date.now() - (+c.dataset.t || 0) < 6000 || reduce) return;
+  const r = c.getBoundingClientRect(); if (r.bottom < 0 || r.top > innerHeight) return;
+  carGo(c, 1);
+}), 3000);
+addEventListener("resize", () => document.querySelectorAll("#grid .carousel").forEach(c => carGo(c, 0)));
 let cards = [], cardSet = "";
 function buildCards(set){
   if (set === cardSet) return;
   cardSet = set;
   if (!set) grid.innerHTML = WORKS.map((w, i) => workCard(w, i)).join("");
-  else grid.innerHTML = (SERVICE_ITEMS[set] || []).map(it => it.ph ? photoCard(it) : it.p ? workCard(WORKS.find(x => x.img === it.p), WORKS.findIndex(x => x.img === it.p), it.link || "#p-" + it.p) : videoCard(it)).join("");
+  else grid.innerHTML = (SERVICE_ITEMS[set] || []).map(it => it.photos ? carouselCard(it) : it.ph ? photoCard(it) : it.p ? workCard(WORKS.find(x => x.img === it.p), WORKS.findIndex(x => x.img === it.p), it.link || "#p-" + it.p) : videoCard(it)).join("");
   cards = [...grid.querySelectorAll(".card")];
   grid.classList.toggle("uni", !!set); // a service page is an even grid: every tile the same shape
   grid.dataset.set = set || ""; // styles.css gives some services their own tile shape
@@ -201,7 +233,7 @@ function start(){
   nm.classList.add("go"); document.body.classList.add("ready");
   document.documentElement.classList.remove("locked");
 }
-(document.fonts ? document.fonts.load(`400 100px "Fraunces"`).then(() => document.fonts.ready) : Promise.resolve()).then(start, start);
+(document.fonts ? document.fonts.load(`400 100px "Instrument Serif"`).then(() => document.fonts.ready) : Promise.resolve()).then(start, start);
 setTimeout(start, 1800);
 
 /* routes: home, #graphic-design, #motion, #about */
@@ -282,7 +314,7 @@ WORKS.forEach(w => {
 });
 let curProject = null;
 const workOf = slug => WORKS.find(w => w.img === slug);
-const pio = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); pio.unobserve(e.target); } }), {rootMargin: "0px 0px -6% 0px"});
+const pio = new IntersectionObserver(es => es.forEach(e => e.target.classList.toggle("in", e.isIntersecting)), {rootMargin: "0px 0px -6% 0px"}); // comes in again each time
 function videoTile(vid, w, h, poster, extra){
   const tall = h / w > 1.4 && extra === "single";
   return `<button class="pv${tall ? " tall" : ""}" data-play="${esc(vid)}" style="aspect-ratio:${w}/${h}" aria-label="${esc(UI[lang].watch)}">${poster ? `<img src="${esc(poster)}" alt="" loading="lazy">` : ""}<span class="play" aria-hidden="true"></span></button>`;
@@ -494,13 +526,33 @@ const mouse = {x: .5, y: .5};
 addEventListener("pointermove", e => { if (e.pointerType === "mouse") { mouse.x = e.clientX / innerWidth; mouse.y = e.clientY / innerHeight; } }, {passive: true});
 
 function buildGal(){
-  const list = HOME.gallery;
+  // deal the pictures out project by project, so neighbours always come from different projects
+  const by = {};
+  HOME.gallery.forEach(p => { const k = p[0].split("/").pop().split("-")[0]; (by[k] = by[k] || []).push(p); });
+  const keys = Object.keys(by).sort((a, b) => by[b].length - by[a].length), used = {};
+  const take = k => { used[k] = (used[k] || 0) + 1; return by[k][(used[k] - 1) % by[k].length]; };
   const rows = [[0, 160], [1, 210], [2, 145]]; // seconds per full turn: slow
   plane.innerHTML = rows.map(([r, dur]) => {
-    const pics = Array.from({length: 12}, (_, k) => list[(r * 13 + k * 3 + (k > 6 ? r : 0)) % list.length]);
+    const pics = [];
+    let last = null;
+    for (let k = 0; pics.length < 12; k++) {
+      // the project shown least so far goes next (big projects a bit more often), never the same as the last one (nor the first, at the loop's seam)
+      const order = keys.map((key, i) => [key, (used[key] || 0) / Math.sqrt(by[key].length) + ((i * 5 + r * 3 + k) % keys.length) * .013])
+        .sort((a, b) => a[1] - b[1]).map(x => x[0]);
+      const pick = order.find(key => key !== last && !(pics.length === 11 && pics[0] && key === pics[0][3])) || order[0];
+      const p = take(pick); pics.push([...p, pick]); last = pick;
+    }
     const one = pics.map(([f, w, h]) => `<img src="${himg(f)}" width="${w}" height="${h}" alt="" style="aspect-ratio:${Math.max(.75, Math.min(1.9, w / h)).toFixed(3)}">`).join("");
     return `<div class="gr gr${r}"><div class="grt" style="--dur:${dur}s">${one}${one}</div></div>`;
   }).join("");
+}
+/* the name comes up letter by letter as soon as the page opens */
+{
+  const nm = $("#galNm");
+  if (nm) nm.innerHTML = [...nm.textContent].map((ch, i) => `<span style="--k:${i}">${ch === " " ? "&nbsp;" : esc(ch)}</span>`).join("");
+  const go = () => setTimeout(() => document.body.classList.add("galIn"), 200);
+  document.readyState === "complete" ? go() : addEventListener("load", go);
+  setTimeout(() => document.body.classList.add("galIn"), 2500); // in any case, even if a picture is slow
 }
 /* "Valentina Siri" across the whole width, edge to edge */
 function fitGalName(){
@@ -537,12 +589,15 @@ function fitHero(){
   hiT.classList.remove("just");
   hiT.style.fontSize = "100px";
   const w = Math.max(...[...hiT.querySelectorAll(".hl")].map(l => l.scrollWidth));
-  hiT.style.fontSize = (100 * document.documentElement.clientWidth / w * .97).toFixed(2) + "px";
-  hiT.classList.add("just");
+  const vw = document.documentElement.clientWidth, side = Math.max(vw * .06, 20); // margins at the sides
+  // as wide as the screen allows, but never taller than about a quarter of it
+  const fit = 100 * (vw - 2 * side) / w * .98, cap = innerHeight * .26;
+  hiT.style.fontSize = Math.min(fit, cap).toFixed(2) + "px";
+  hiT.classList.toggle("just", fit <= cap); // spread edge to edge only when the lines fill the width
 }
 addEventListener("resize", fitHero);
 document.fonts && document.fonts.ready.then(fitHero);
-new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) document.body.classList.add("hiIn"); }), {threshold: .25}).observe($("#hi"));
+new IntersectionObserver(es => es.forEach(e => { if (document.body.dataset.view === "home") document.body.classList.toggle("hiIn", e.isIntersecting); }), {threshold: .25}).observe($("#hi"));
 /* a very slight 3D tilt that follows the mouse */
 const tilt = {x: 0, y: 0};
 let tRaf = 0;
@@ -570,7 +625,11 @@ function svPump(){
   svt = setTimeout(svPump, 160);
 }
 const svio = new IntersectionObserver(es => {
-  es.forEach(e => { if (e.isIntersecting && !e.target.classList.contains("in") && !svq.includes(e.target)) { svq.push(e.target); svio.unobserve(e.target); } });
+  // they come up every time they scroll into view, and reset when they leave
+  es.forEach(e => {
+    if (e.isIntersecting) { if (!e.target.classList.contains("in") && !svq.includes(e.target)) svq.push(e.target); }
+    else { svq = svq.filter(q => q !== e.target); e.target.classList.remove("in"); }
+  });
   if (svq.length && !svt) svt = setTimeout(svPump, 0);
 }, {rootMargin: "0px 0px -8% 0px"});
 const sp = {x: 0, y: 0, tx: 0, ty: 0, on: false};

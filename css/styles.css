@@ -1,12 +1,14 @@
+@font-face{font-family:"Instrument Serif";src:url("../fonts/InstrumentSerif-Regular.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:"Instrument Serif";src:url("../fonts/InstrumentSerif-Italic.woff2") format("woff2");font-weight:400;font-style:italic;font-display:swap}
 /*
 VOICE: confident and quiet; the work does the talking.
 IDEA: an opening title card. The name forms from soft liquid blobs into a crisp serif, then is pushed up into the top bar by the work.
 PICTURE: the edge-to-edge serif name melting into shape on plain black; then a wall of images.
-COLOUR and TYPE: black field, off-white ink. One soft serif (placeholder: Fraunces) + tight grotesk for nav and info.
+COLOUR and TYPE: black field, off-white ink. One serif (Instrument Serif, in fonts/) + tight grotesk for nav and info.
 LAYOUT: home = title card + work wall; #graphic-design / #motion = filtered walls; #about = info sheet in columns. EN/ES everywhere. Footer closes every page.
 */
 :root{color-scheme:dark;--bg:#000;--ink:#f2f0eb;--mute:#8d8a85;--grey:#6f6c68;--line:#262626;--bar:60px;
-  --serif:"Fraunces","Times New Roman",serif;
+  --serif:"Instrument Serif","Times New Roman",serif;
   --grotesk:"Neue Haas Grotesk Display Pro","NHaasGroteskDSPro-65Md","Neue Haas Grotesk Text Pro","Neue Haas Unica","Inter Tight","Helvetica Neue",Helvetica,Arial,sans-serif}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth}
@@ -36,7 +38,7 @@ body:not([data-view=home]) .pills .pill:not([aria-current=true]),.filters .pill,
 
 /* ---------- the name ---------- */
 #nm{position:fixed;left:50%;top:0;z-index:21;transform-origin:50% 50%;will-change:transform;white-space:nowrap;cursor:pointer;text-decoration:none;color:var(--ink);line-height:1}
-#word{display:block;font:400 100px/1 var(--serif);font-variation-settings:"SOFT" 100,"opsz" 144;letter-spacing:-.025em;padding:.08em 0}
+#word{display:block;font:400 100px/1 var(--serif);letter-spacing:-.025em;padding:.08em 0}
 #word.goo{filter:url(#goo)}
 .ch{display:inline-block}
 .ch i{display:inline-block;font-style:normal;opacity:0;transform:scale(.25,.35);transform-origin:50% 65%;transition:transform 1.5s cubic-bezier(.2,.9,.25,1),opacity .5s ease;transition-delay:calc(var(--k) * 75ms + .2s)}
@@ -96,7 +98,8 @@ body.ready.scrolling .credit{transition:none}
 footer{padding:60px 0 36px;text-align:center;border-top:1px solid var(--line);overflow:hidden}
 .together{display:block;width:max-content;margin:0 auto;padding-bottom:.24em;white-space:nowrap;font:400 100px/.95 var(--serif);letter-spacing:-.015em;text-decoration:none}
 .social{display:flex;justify-content:center;flex-wrap:wrap;gap:0;margin:26px 16px 0;font-size:clamp(14px,1.4vw,19px)}
-.social a{text-decoration:none;padding:4px 2px}
+.social a{text-decoration:none;padding:4px 2px;display:inline-flex;align-items:center;gap:.45em}
+.social .ico{width:1.05em;height:1.05em;flex:none;color:currentColor} /* the network's logo beside its name, in the text colour, no box */
 .social a:hover{text-decoration:underline;text-underline-offset:4px}
 .social i{font-style:normal;color:var(--mute);padding:4px .7em}
 footer p{color:var(--mute);font-size:13px;margin:26px 0 0}
@@ -115,7 +118,7 @@ footer p{color:var(--mute);font-size:13px;margin:26px 0 0}
 /* ---------- project pages ---------- */
 .project{padding:calc(var(--bar) + 7vh) max(2vw,14px) 0}
 .phead{max-width:1040px;margin:0 auto 6vh;text-align:center}
-.phead h1{font:400 clamp(56px,10vw,150px)/.9 var(--serif);font-variation-settings:"SOFT" 100,"opsz" 144;letter-spacing:-.02em;margin:0}
+.phead h1{font:400 clamp(56px,10vw,150px)/.9 var(--serif);letter-spacing:-.02em;margin:0}
 .phead .ptags{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin:22px 0 0;font-size:11px;color:var(--mute)}
 .ptags span{border:1px solid var(--line);border-radius:99px;padding:6px 10px 5px;line-height:1}
 .pdesc{white-space:pre-line;max-width:680px;margin:26px auto 0;font:500 clamp(16px,1.35vw,20px)/1.18 var(--grotesk);letter-spacing:-.035em}
@@ -176,7 +179,7 @@ body.light{color-scheme:light;--ink:#151413;--mute:#6e6a64;--grey:#9b968e;--line
 .pv:focus-visible,.pnext:focus-visible,.lbx:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
 .pnext{display:block;max-width:1040px;margin:12vh auto 0;padding:5vh 0 7vh;border-top:1px solid var(--line);text-align:center;text-decoration:none}
 .pnext span{display:block;font-size:13px;color:var(--mute);margin-bottom:14px}
-.pnext b{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;font:400 clamp(44px,8vw,120px)/.95 var(--serif);font-variation-settings:"SOFT" 100,"opsz" 144;letter-spacing:-.02em;transition:opacity .3s}
+.pnext b{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;font:400 clamp(44px,8vw,120px)/.95 var(--serif);letter-spacing:-.02em;transition:opacity .3s}
 .pnext:hover b{opacity:.6}
 /* video pop-up for the grid */
 .lb{position:fixed;inset:0;z-index:40;background:rgba(0,0,0,.94);display:grid;place-items:center;padding:64px 16px 24px}
@@ -241,14 +244,14 @@ body.galTop .bar{opacity:0;transform:translate(-50%,-20px);pointer-events:none}
 .gal.split .start{opacity:0;transform:translate(-50%,-50%) scale(.85)}
 /* 2. the greeting: as wide as the screen */
 .hi{position:relative;min-height:100svh;display:flex;align-items:center;justify-content:center;padding:var(--bar) 0 0;overflow:hidden}
-.hiT{margin:0;width:100%;text-align:center;font:400 100px/.96 var(--serif);font-variation-settings:"SOFT" 100,"opsz" 144;letter-spacing:-.035em;transform-style:preserve-3d;will-change:transform}
+.hiT{margin:0;width:100%;text-align:center;font:400 100px/.96 var(--serif);letter-spacing:-.035em;transform-style:preserve-3d;will-change:transform}
 .hl{display:block;white-space:nowrap;width:max-content;margin:0 auto}
-.hiT.just{padding:0 max(1.2vw,10px)}
+.hiT.just{padding:0 max(6vw,20px)}
 .hiT.just .hl{display:flex;justify-content:space-between;align-items:baseline;width:100%}
 .hiT.just .hm{align-self:center}
-.hw{display:inline-block;overflow:hidden;vertical-align:bottom;padding:0 .02em .1em;margin-bottom:-.1em}
+.hw{display:inline-block;overflow:hidden;vertical-align:bottom;padding:.06em .1em .24em;margin:-.06em -.1em -.24em}
 .hw>span{display:inline-block;transform:translateY(105%);transition:transform 1.1s cubic-bezier(.2,.85,.2,1);transition-delay:calc(var(--i) * 70ms + .15s)}
-.hw .sf{font-style:italic;font-weight:300}
+.hw .sf{font-style:italic;font-weight:400}
 .hm{display:inline-block;vertical-align:middle;height:.74em;margin:0 .03em}
 .hm img{height:100%;width:auto;aspect-ratio:1.2;object-fit:cover;border-radius:.1em;transform:scale(.2);opacity:0;transition:transform 1s cubic-bezier(.3,1.4,.4,1),opacity .5s;transition-delay:calc(var(--i) * 70ms + .45s)}
 body.hiIn .hw>span{transform:none}
@@ -274,7 +277,7 @@ body.hiIn .hm:nth-of-type(2n) img{transform:rotate(4deg)}
 .feat{position:relative}
 .featPin{display:flex;flex-direction:column;gap:3.5vh;overflow:hidden;padding:4vh 0 10vh}
 .featHead{display:flex;align-items:baseline;justify-content:space-between;gap:20px;padding:0 max(3vw,14px)}
-.featHead h2{margin:0;font:400 clamp(36px,5.4vw,92px)/1 var(--serif);font-variation-settings:"SOFT" 100,"opsz" 144;letter-spacing:-.03em}
+.featHead h2{margin:0;font:400 clamp(36px,5.4vw,92px)/1 var(--serif);letter-spacing:-.03em}
 .featTrack{display:flex;gap:16px;padding:0 max(3vw,14px);will-change:transform;width:max-content;cursor:grab;touch-action:pan-y;user-select:none}
 .fc{position:relative;flex:none;height:min(60svh,640px);aspect-ratio:var(--ar);border-radius:16px;overflow:hidden;text-decoration:none;color:#fff;background:#111}
 .fc img{width:100%;height:100%;object-fit:cover;transition:transform .9s cubic-bezier(.2,.8,.2,1)}
@@ -300,7 +303,7 @@ body.hiIn .hm:nth-of-type(2n) img{transform:rotate(4deg)}
   background:color-mix(in srgb,var(--barbg) 72%,transparent);-webkit-backdrop-filter:blur(16px) saturate(1.4);backdrop-filter:blur(16px) saturate(1.4);
   border:1px solid color-mix(in srgb,var(--ink) 12%,transparent);border-radius:99px;box-shadow:0 10px 40px rgba(0,0,0,.25);transition:background-color .8s,border-color .8s}
 .bar .pill,.bar .langs span{opacity:1!important;transform:none!important;pointer-events:auto!important}
-.brand{flex:none;font:400 24px/1 var(--serif);font-variation-settings:"SOFT" 100,"opsz" 144;letter-spacing:-.02em;text-decoration:none;color:var(--ink);white-space:nowrap}
+.brand{flex:none;font:400 24px/1 var(--serif);letter-spacing:-.02em;text-decoration:none;color:var(--ink);white-space:nowrap}
 .brand:focus-visible{outline:2px solid var(--ink);outline-offset:4px}
 .bar .pills{flex-wrap:nowrap;gap:0 1.7em;margin:0 auto}
 .bar .pills .pill{font-size:13px;color:var(--ink);position:relative}
@@ -342,9 +345,20 @@ body:not([data-view=project]) .langs .pill[aria-pressed=true]{color:#0b0b0b!impo
 .grt img{height:100%;width:auto;object-fit:cover;border-radius:6px;flex:none}
 @keyframes marq{to{transform:translateX(-50%)}}
 .gal.split .grt img{transition:transform 1.15s cubic-bezier(.76,0,.24,1)}
-.galName{position:absolute;left:0;right:0;bottom:0;z-index:1;padding:0 0 1.2vh;color:#fff;pointer-events:none;
-  background:linear-gradient(#0000,#0008 60%);transition:opacity .5s}
-.galName .caps{display:block;font-size:clamp(12px,1vw,15px);margin:0 0 .6em max(1vw,10px);opacity:.9}
+.galName{position:absolute;left:0;right:0;bottom:0;z-index:1;padding:0 0 1.2vh;color:#fff;pointer-events:none;transition:opacity .5s}
+/* a dark veil under the name and the credit, fading out towards the top, so they read well over the pictures */
+.galName::before{content:"";position:absolute;left:0;right:0;bottom:0;height:62svh;z-index:-1;pointer-events:none;
+  background:linear-gradient(to top,rgba(0,0,0,.86) 0%,rgba(0,0,0,.62) 35%,rgba(0,0,0,.25) 68%,rgba(0,0,0,0) 100%);
+  opacity:0;transition:opacity 1.2s ease .1s}
+body.galIn .galName::before{opacity:1}
+/* the name: each letter rises from below, one after another; the credit fades in after */
+#galNm{overflow:hidden;padding-bottom:.06em}
+#galNm span{display:inline-block;transform:translateY(105%);transition:transform 1.1s cubic-bezier(.2,.85,.2,1);transition-delay:calc(var(--k) * 45ms + .15s)}
+body.galIn #galNm span{transform:none}
+.galName .caps{opacity:0;transform:translateY(8px);transition:opacity .8s ease .9s,transform .8s ease .9s}
+body.galIn .galName .caps{opacity:.9;transform:none}
+@media (prefers-reduced-motion:reduce){#galNm span{transform:none}.galName .caps{opacity:.9;transform:none}}
+.galName .caps{display:block;font-size:clamp(12px,1vw,15px);margin:0 0 .6em max(1vw,10px)}
 .galName b{display:block;width:max-content;font:500 100px/.82 var(--grotesk);letter-spacing:-.06em;white-space:nowrap}
 .galName i{flex:1;height:.05em;min-height:2px;background:currentColor;margin:0 .1em;opacity:.9}
 .gal.split .galName{opacity:0}
@@ -387,19 +401,20 @@ body:not([data-view=project]) .langs .pill[aria-pressed=true]{color:#0b0b0b!impo
 /* AI content creation: the videos upright 9:16, 4 across; the projects horizontal, two to a row */
 .grid.uni[data-set=ai]{grid-template-columns:repeat(4,1fr)}
 .grid.uni[data-set=ai] .vcard .thumb{aspect-ratio:9/16!important}
-.grid.uni[data-set=ai] a.card{grid-column:span 2}
+.grid.uni[data-set=ai] .pcard{grid-column:span 2}
 @media (max-width:700px){.grid.uni[data-set=ai]{grid-template-columns:repeat(2,1fr)}}
-@media (max-width:420px){.grid.uni[data-set=ai]{grid-template-columns:1fr}.grid.uni[data-set=ai] a.card{grid-column:auto}}
+@media (max-width:420px){.grid.uni[data-set=ai]{grid-template-columns:1fr}.grid.uni[data-set=ai] .pcard{grid-column:auto}}
 /* service pages: on hover a project shows its tags as small labels at the bottom left,
    over a dark gradient only behind them; the picture itself stays bright */
 .grid.uni a.card:hover .thumb img,.grid.uni a.card:focus-visible .thumb img,.grid.uni a.card:hover .thumb video{opacity:1}
 .grid.uni .over{justify-content:flex-end;align-items:flex-start;padding:14px;background:linear-gradient(to top,rgba(0,0,0,.72),rgba(0,0,0,.25) 22%,transparent 38%)}
-.over .tags{display:flex;flex-wrap:wrap-reverse;gap:5px; /* the full row sits on the bottom edge; any left over go above it */
+.grid.uni .over{container-type:inline-size}
+.over .tags{display:flex;flex-wrap:wrap-reverse;gap:.35em;font-size:clamp(7px, 2.2cqw, 10px); /* one row: the labels get a little smaller on a narrow card (only on a very narrow one do they take two) */
   transform:translateY(6px);transition:transform .45s cubic-bezier(.2,.8,.2,1)}
 .grid.uni a.card:hover .over .tags,.grid.uni a.card:focus-visible .over .tags{transform:none}
-.over .tags span{padding:5px 9px;border:1px solid rgba(255,255,255,.5);border-radius:99px;background:rgba(0,0,0,.18);
-  font:600 10px/1 var(--grotesk);text-transform:uppercase;letter-spacing:-.01em;color:#fff;white-space:nowrap}
-@media (max-width:700px){.grid.uni .over{padding:9px}.over .tags span{padding:4px 7px;font-size:9px}}
+.over .tags span{padding:.5em .7em;border:1px solid rgba(255,255,255,.5);border-radius:99px;background:rgba(0,0,0,.18);
+  font:600 1em/1 var(--grotesk);text-transform:uppercase;letter-spacing:-.01em;color:#fff;white-space:nowrap}
+@media (max-width:700px){.grid.uni .over{padding:9px}}
 /* under a video: the title on one line and a small "+" that opens more */
 .vcard .vmore,.pcard .vmore{align-items:center}
 .vcard .vmore span,.pcard .vmore span{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -422,7 +437,8 @@ html, body, *, *::before, *::after{
   filter:drop-shadow(0 4px 14px rgba(0,0,0,.28));transition:opacity .2s;will-change:transform}
 #fcur.on{opacity:1}
 @media (hover:hover) and (pointer:fine){
-  #feat, #feat *, html.inFeat, html.inFeat body, html.inFeat *{cursor:none !important}
+  /* an empty picture as the cursor, as well as "none": some Chrome versions on Mac keep showing the arrow with "none" alone */
+  #feat, #feat *, #feat *::before, #feat *::after, html.inFeat, html.inFeat body, html.inFeat *, html.inFeat *::before, html.inFeat *::after{cursor:url("../img/cursor-none.png") 0 0, none !important}
 }
 @media (hover:none){#fcur{display:none}}
 /* the greeting's keyboard keys: each sits over a corner of a word, some in front of the letters and some behind (.back), only turned, never distorted */
@@ -439,3 +455,16 @@ html, body, *, *::before, *::after{
 body.hiIn .key img{transform:rotate(var(--r));opacity:1}
 /* project texts: balanced line breaks, never one word alone on the last line */
 #pdesc, .pt, .vmore span{text-wrap:pretty}
+/* AI photography carousels */
+.carousel .thumb{position:relative;overflow:hidden;background:#000}
+.ctrack{display:flex;gap:6px;height:100%;transition:transform .8s cubic-bezier(.65,0,.25,1);will-change:transform}
+.ctrack img{height:100%!important;width:auto!important;aspect-ratio:4/5;object-fit:cover;flex:none;display:block}
+.cbtn{position:absolute;top:50%;width:40px;height:40px;margin-top:-20px;border:0;border-radius:50%;background:rgba(0,0,0,.45);color:#fff;
+  font:400 18px/1 var(--grotesk);display:grid;place-items:center;opacity:0;transition:opacity .25s,background-color .25s;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.cbtn.prev{left:12px}.cbtn.next{right:12px}
+.carousel:hover .cbtn,.cbtn:focus-visible{opacity:1}
+.cbtn:hover{background:rgba(0,0,0,.75)}
+.cbtn:focus-visible{outline:2px solid #fff;outline-offset:2px}
+@media (hover:none){.cbtn{opacity:.85;width:34px;height:34px;margin-top:-17px}}
+.carousel a.vmore:hover i,.carousel a.vmore:hover .vplus{transform:rotate(90deg)}
+.carousel:hover .thumb img{opacity:1}

@@ -66,6 +66,8 @@ const WORKS = [
 ];
 /* ---- Home ----
    Pictures live in img/home/. gallery = the opening wall of pictures ([file, width, height]).
+   gallery: the opening pictures (img/home/gal/<project>-<n>.jpg); the part of the name before "-" says which project it is,
+     so two pictures of the same project never sit side by side.
    hero: *word* is in italics, / starts a new line, [about] puts the About photo between the words (or [g05] a picture from img/home), word_word keeps two words together.
      word^heart.tr puts the "heart" key over that word's top right corner (tl, tr, bl, br = top/bottom, left/right);
      add .back to tuck it behind the letters (word^heart.tl.back). See keys below.
@@ -87,6 +89,8 @@ const SERVICES = [
    {vid:"v-mg1"} = a video from the Motion list (on Adobe), played right there; "See more" opens its own page.
    {loc:"v-so2"} = the same, for one whose file is here (img/p/videos/, set by local:"..." in WORKS).
    {ph:"yafu/6.jpg", t:"...", link:"..."} = a picture from a project (img/p/...) with its title and a "+"; it opens the link.
+   {photos:"yafu", n:10, t:"...", link:"..."} = a carousel of img/ai/yafu/1.jpg … 10.jpg that moves on by itself,
+     with arrows; the pictures and the "+" open the link.
    {v:"crudda/9-1.mp4", w, h, t, more} = a video from a project folder (img/p/...), played right there;
      "See more" goes to more:"...". */
 const SERVICE_ITEMS = {
@@ -112,15 +116,15 @@ const SERVICE_ITEMS = {
   ],
   ai: [
     {loc:"v-ai1"}, {loc:"v-ai2"}, {loc:"v-ai3"}, {loc:"v-ai4"},
-    {ph:"heytruffle/5.jpg", t:"heytruffle - AI Photography", link:"#p-heytruffle/@ai"},
-    {ph:"yafu/6.jpg", t:"YAFU - AI Photography", link:"#p-yafu/@ai"},
+    {photos:"heytruffle", n:13, t:"heytruffle - AI Photography", link:"#p-heytruffle"},
+    {photos:"yafu", n:10, t:"YAFU - AI Photography", link:"#p-yafu"},
   ],
   graphic: [{p:"franki"}, {p:"cineclub"}, {p:"crudda"}, {p:"dosel"}, {p:"heytruffle"}, {p:"nexus"}, {p:"yafu"}],
   personal: [{p:"nexus"}, {p:"dosel"}, {p:"cineclub"}],
 };
 const HOME = {
-  gallery: [["g00", 520, 292], ["g01", 520, 292], ["g02", 520, 544], ["g03", 520, 464], ["g04", 520, 350], ["g05", 520, 650], ["g07", 520, 477], ["g08", 520, 291], ["g09", 520, 780], ["g10", 520, 292], ["g11", 520, 447], ["g12", 520, 650], ["g14", 520, 217], ["g15", 520, 292], ["g16", 520, 697], ["g17", 520, 312], ["g18", 520, 194], ["g19", 520, 339], ["g21", 520, 424], ["g22", 520, 361], ["g23", 520, 293], ["g24", 520, 441], ["g25", 520, 315], ["g26", 520, 650], ["g27", 520, 292], ["g28", 520, 260], ["g29", 520, 339], ["g30", 520, 271], ["g31", 520, 780], ["g32", 520, 780], ["g33", 520, 292], ["g34", 520, 320], ["g35", 520, 292], ["g36", 506, 759], ["g37", 520, 293], ["g38", 506, 759], ["g39", 506, 759], ["g40", 520, 293], ["g41", 520, 293]],
-  hero: {en:"Hi, I'm *Valen* / and I'm a / *visual* designer", es:"Hola, soy *Valen* / y_trabajo como / diseñadora *gráfica*"},
+  gallery: [["gal/crudda-1", 1138, 640], ["gal/crudda-2", 1142, 640], ["gal/crudda-3", 921, 640], ["gal/crudda-4", 1138, 640], ["gal/crudda-5", 1040, 640], ["gal/crudda-6", 1138, 640], ["gal/crudda-7", 762, 640], ["gal/crudda-8", 1216, 640], ["gal/crudda-9", 981, 640], ["gal/dosel-1", 717, 640], ["gal/dosel-2", 838, 640], ["gal/dosel-3", 1138, 640], ["gal/dosel-4", 1216, 640], ["gal/dosel-5", 671, 640], ["gal/dosel-6", 1138, 640], ["gal/franki-1", 1216, 640], ["gal/franki-2", 950, 640], ["gal/franki-3", 745, 640], ["gal/heytruffle-1", 1138, 640], ["gal/heytruffle-2", 612, 640], ["gal/heytruffle-3", 480, 640], ["gal/nexus-1", 512, 640], ["gal/nexus-2", 512, 640], ["gal/yafu-1", 1138, 640], ["gal/yafu-2", 1215, 640], ["gal/yafu-3", 697, 640], ["gal/yafu-4", 1216, 640], ["gal/yafu-5", 1215, 640]],
+  hero: {en:"Hi, I'm *Valen*, / creative_& *designer*", es:"Hola, soy *Valen*, / creativa_y *diseñadora*"},
   /* the keyboard keys around the greeting (img/keys/<name>.png): size (1 = the height of a letter) and how much each is turned, in degrees */
   keys: {heart:{s:.78, r:12}, cntrl:{s:.7, r:-14}, smile:{s:.74, r:9}, ai:{s:.74, r:-10}, ps:{s:.66, r:16}, z:{s:.62, r:8}},
 };
