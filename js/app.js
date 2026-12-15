@@ -570,30 +570,28 @@ addEventListener("scroll", barTop, {passive: true});
 /* the greeting: sans words; the name and the job in the serif */
 function renderHero(){
   let i = 0;
-  hiT.innerHTML = tr(HOME.hero).split("/").map(line => `<span class="hl">${line.trim().split(/\s+/).map(tok => {
-    const m = tok.match(/^\[(\w+)\]$/); // [about] = the photo from the About page; [g05] = a picture from img/home
-    if (m) return `<span class="hm" style="--i:${i++}"><img src="${m[1] === "about" ? "img/about.jpg" : himg(m[1])}" alt=""></span>`;
-    // word^heart.tr = the word with the "heart" key hanging at its top right
-    const [word, kk] = tok.split("^"), [kn, at, back] = (kk || "").split(".");
-    const sf = /^\*.*\*[.,!?]?$/.test(word);
-    // word_word keeps two words together, with a normal space between them
-    const w = `<span class="hw"><span style="--i:${i++}"${sf ? ' class="sf"' : ""}>${esc(word.replace(/\*/g, "").replace(/_/g, "\u00a0"))}</span></span>`;
-    const k = HOME.keys && HOME.keys[kn];
-    if (!k) return w;
-    return `<span class="hk">${w}<span class="key ${esc(at || "tr")}${back ? " back" : ""}" style="--s:${k.s};--i:${i}"><img src="img/keys/${esc(kn)}.png" alt="" style="--r:${k.r}deg"></span></span>`;
-  }).join(" ")}</span>`).join("");
+  const key = (name, cls) => { const k = HOME.keys[name]; return k ? `<img class="${cls}" src="img/keys/${esc(name)}.png" alt="" style="--s:${k.s};--r:${k.r}deg">` : ""; };
+  hiT.innerHTML = tr(HOME.hero).split("/").map(line => {
+    line = line.trim();
+    const sans = line[0] === "#"; if (sans) line = line.slice(1);
+    return `<span class="hl${sans ? " sans" : ""}">${line.split(/\s+/).map(tok => {
+      const km = tok.match(/^\[(\w+)(?:\+(\w+))?\]$/); // [heart] = a key between the words; [ai+ps] = ai with ps tucked under it
+      if (km) return `<span class="kin" style="--i:${i++};--s:${(HOME.keys[km[1]] || {s: 1}).s}">${km[2] ? key(km[2], "kunder") : ""}${key(km[1], "kmain")}</span>`;
+      const sf = /^\*.*\*[.,!?]?$/.test(tok);
+      return `<span class="hw"><span style="--i:${i++}"${sf ? ' class="sf"' : ""}>${esc(tok.replace(/\*/g, "").replace(/_/g, "\u00a0"))}</span></span>`;
+    }).join(" ")}</span>`;
+  }).join("");
   fitHero();
 }
-/* the widest line sets the size; then every line is spread from edge to edge */
+/* every line is sized to the same width (with margins at the sides); if that gets too tall for the screen, all shrink together */
 function fitHero(){
-  hiT.classList.remove("just");
-  hiT.style.fontSize = "100px";
-  const w = Math.max(...[...hiT.querySelectorAll(".hl")].map(l => l.scrollWidth));
-  const vw = document.documentElement.clientWidth, side = Math.max(vw * .06, 20); // margins at the sides
-  // as wide as the screen allows, but never taller than about a quarter of it
-  const fit = 100 * (vw - 2 * side) / w * .98, cap = innerHeight * .26;
-  hiT.style.fontSize = Math.min(fit, cap).toFixed(2) + "px";
-  hiT.classList.toggle("just", fit <= cap); // spread edge to edge only when the lines fill the width
+  const lines = [...hiT.querySelectorAll(".hl")];
+  const vw = document.documentElement.clientWidth, W = vw - 2 * Math.max(vw * .07, 20);
+  lines.forEach(l => l.style.fontSize = "100px");
+  let sizes = lines.map(l => 100 * W / l.scrollWidth);
+  const tall = sizes.reduce((a, s) => a + s * .95, 0), room = innerHeight * .6;
+  if (tall > room) sizes = sizes.map(s => s * room / tall);
+  lines.forEach((l, k) => l.style.fontSize = sizes[k].toFixed(2) + "px");
 }
 addEventListener("resize", fitHero);
 document.fonts && document.fonts.ready.then(fitHero);

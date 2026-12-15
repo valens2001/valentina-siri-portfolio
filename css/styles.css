@@ -441,18 +441,17 @@ html, body, *, *::before, *::after{
   #feat, #feat *, #feat *::before, #feat *::after, html.inFeat, html.inFeat body, html.inFeat *, html.inFeat *::before, html.inFeat *::after{cursor:url("../img/cursor-none.png") 0 0, none !important}
 }
 @media (hover:none){#fcur{display:none}}
-/* the greeting's keyboard keys: each sits over a corner of a word, some in front of the letters and some behind (.back), only turned, never distorted */
-.hk{position:relative;display:inline-block}
-.hk .hw{position:relative;z-index:1}
-.key{position:absolute;z-index:2;width:max(calc(var(--s) * 1em), 36px);pointer-events:none}
-.key.back{z-index:0}
-.key.tr{left:100%;top:0;margin:-.08em 0 0 -.4em}
-.key.tl{right:100%;top:0;margin:-.08em -.4em 0 0}
-.key.br{left:100%;bottom:0;margin:0 0 .06em -.4em}
-.key.bl{right:100%;bottom:0;margin:0 -.4em .06em 0}
-.key img{display:block;width:100%;height:auto;transform:rotate(var(--r)) scale(0);opacity:0;
-  transition:transform .9s cubic-bezier(.3,1.4,.4,1),opacity .35s;transition-delay:calc(var(--i) * 70ms + .5s)}
-body.hiIn .key img{transform:rotate(var(--r));opacity:1}
+/* the greeting: a bold sans line and a serif line, the same width, with keyboard keys set between the words */
+.hiT .hl{display:block;width:max-content;margin:0 auto;line-height:1}
+.hiT .hl.sans{font-family:var(--grotesk);font-weight:700;letter-spacing:-.045em}
+.hiT .hl:not(.sans){letter-spacing:-.025em}
+.hiT .hw{position:relative;z-index:2}
+.kin{position:relative;display:inline-block;width:calc(var(--s) * .86em);height:.7em;margin:0 .07em;vertical-align:baseline;z-index:1}
+.kin img{position:absolute;left:50%;top:50%;width:calc(var(--s) * 1em);height:auto;
+  transform:translate(-50%,-38%) rotate(var(--r)) scale(0);opacity:0;transition:transform .9s cubic-bezier(.3,1.4,.4,1),opacity .35s;transition-delay:calc(var(--i) * 70ms + .45s)}
+.kin .kunder{z-index:-1;left:100%;top:122%;transition-delay:calc(var(--i) * 70ms + .65s)}
+body.hiIn .kin img{transform:translate(-50%,-38%) rotate(var(--r));opacity:1}
+
 /* project texts: balanced line breaks, never one word alone on the last line */
 #pdesc, .pt, .vmore span{text-wrap:pretty}
 /* AI photography carousels */

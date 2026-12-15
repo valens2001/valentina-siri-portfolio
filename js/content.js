@@ -68,8 +68,9 @@ const WORKS = [
    Pictures live in img/home/. gallery = the opening wall of pictures ([file, width, height]).
    gallery: the opening pictures (img/home/gal/<project>-<n>.jpg); the part of the name before "-" says which project it is,
      so two pictures of the same project never sit side by side.
-   hero: *word* is in italics, / starts a new line, [about] puts the About photo between the words (or [g05] a picture from img/home), word_word keeps two words together.
-     word^heart.tr puts the "heart" key over that word's top right corner (tl, tr, bl, br = top/bottom, left/right);
+   hero: / starts a new line; a line that starts with # is in the bold sans, the others in the serif; *word* is in italics;
+     word_word keeps two words together. [heart] puts that keyboard key (img/keys/heart.png) between the words;
+     [ai+ps] puts the "ai" key with the "ps" key tucked under it. Each line is sized to the same width.
      add .back to tuck it behind the letters (word^heart.tl.back). See keys below.
    SERVICES: the list on the home page; each one opens the Work page filtered by it (works carry the same keys in sv:[...]).
    pics = the pictures that show when the mouse is over the service.
@@ -124,9 +125,9 @@ const SERVICE_ITEMS = {
 };
 const HOME = {
   gallery: [["gal/crudda-1", 1138, 640], ["gal/crudda-2", 1142, 640], ["gal/crudda-3", 921, 640], ["gal/crudda-4", 1138, 640], ["gal/crudda-5", 1040, 640], ["gal/crudda-6", 1138, 640], ["gal/crudda-7", 762, 640], ["gal/crudda-8", 1216, 640], ["gal/crudda-9", 981, 640], ["gal/dosel-1", 717, 640], ["gal/dosel-2", 838, 640], ["gal/dosel-3", 1138, 640], ["gal/dosel-4", 1216, 640], ["gal/dosel-5", 671, 640], ["gal/dosel-6", 1138, 640], ["gal/franki-1", 1216, 640], ["gal/franki-2", 950, 640], ["gal/franki-3", 745, 640], ["gal/heytruffle-1", 1138, 640], ["gal/heytruffle-2", 612, 640], ["gal/heytruffle-3", 480, 640], ["gal/nexus-1", 512, 640], ["gal/nexus-2", 512, 640], ["gal/yafu-1", 1138, 640], ["gal/yafu-2", 1215, 640], ["gal/yafu-3", 697, 640], ["gal/yafu-4", 1216, 640], ["gal/yafu-5", 1215, 640]],
-  hero: {en:"Hi, I'm *Valen*, / creative_& *designer*", es:"Hola, soy *Valen*, / creativa_y *diseñadora*"},
-  /* the keyboard keys around the greeting (img/keys/<name>.png): size (1 = the height of a letter) and how much each is turned, in degrees */
-  keys: {heart:{s:.78, r:12}, cntrl:{s:.7, r:-14}, smile:{s:.74, r:9}, ai:{s:.74, r:-10}, ps:{s:.66, r:16}, z:{s:.62, r:8}},
+  hero: {en:"#Hi, [heart] I'm [smile] Valen / and I'm a visual [ai+ps] designer", es:"#Hola, [heart] soy [smile] Valen / creativa y [ai+ps] diseñadora"},
+  /* the keyboard keys in the greeting (img/keys/<name>.png): size (1 = the size of the letters of its line) and how much each is turned, in degrees */
+  keys: {heart:{s:1.3, r:-7}, smile:{s:1.25, r:8}, ai:{s:1.02, r:-6}, ps:{s:1, r:4}, cntrl:{s:1.1, r:-8}, z:{s:1, r:6}},
 };
 const FEATURED = [
   {img:"f-crudda", logo:"crudda", w:1200, h:675, t:"Crudda", s:{en:"Pistachio launch", es:"Lanzamiento Pistacho"}, url:"#p-crudda/pistacho"},
