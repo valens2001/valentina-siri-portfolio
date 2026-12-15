@@ -482,7 +482,10 @@ body.hiIn .hpic img{transform:rotate(-3deg);opacity:1}
 /* the greeting sits on a white band, cut sharp against the black above and below */
 /* the greeting: full screen, on light grey with black type (as ronilevi.com); it stays put (sticky)
    while the services slide up over it on a black panel, and then the featured projects follow */
-.homev .hi{position:sticky;top:0;z-index:0;min-height:100svh;padding:var(--bar) 0 0;background:#ededed;color:#111}
+.homev .hi{position:sticky;top:0;z-index:0;min-height:100svh;padding:0;background:#ededed;color:#111}
 .homev .svc,.homev .feat{position:relative;z-index:1;background:var(--bg)}
 .homev .svc{border-radius:22px 22px 0 0;margin-top:-1px;box-shadow:0 -30px 60px rgba(0,0,0,.18);padding-top:8vh}
 #contact{position:relative;z-index:1;background:var(--bg)}
+/* the name sits right on the bottom edge of the pictures, in the colour of the light band below, as if the band grew out of it */
+.galName{padding-bottom:0}
+#galNm{color:#ededed;line-height:.74;padding-bottom:0;margin-bottom:-.012em}

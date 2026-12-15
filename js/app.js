@@ -586,11 +586,11 @@ function renderHero(){
 /* one size for every line, so the longest spans the width (with margins at the sides); if that gets too tall for the screen, it shrinks */
 function fitHero(){
   const lines = [...hiT.querySelectorAll(".hl")];
-  const vw = document.documentElement.clientWidth, W = vw - 2 * Math.max(vw * .06, 18);
+  const vw = document.documentElement.clientWidth, W = vw - 2 * Math.max(vw * .1, 20);
   lines.forEach(l => { l.style.fontSize = "100px"; l.style.width = ""; });
   const one = Math.min(...lines.map(l => 100 * W / l.scrollWidth)); // one size for all lines: the longest fills the width
   let sizes = lines.map(() => one);
-  const tall = sizes.reduce((a, s) => a + s * 1.02, HOME.heroPic ? sizes[0] * 1.25 : 0), room = innerHeight * .74;
+  const tall = sizes.reduce((a, s) => a + s * 1.02, HOME.heroPic ? sizes[0] * 1.25 : 0), room = innerHeight * .56;
   if (tall > room) sizes = sizes.map(s => s * room / tall);
   lines.forEach((l, k) => l.style.fontSize = sizes[k].toFixed(2) + "px");
   hiT.style.setProperty("--fs", sizes[0].toFixed(2) + "px"); // the photo above follows the size of the words
