@@ -587,12 +587,15 @@ function renderHero(){
 function fitHero(){
   const lines = [...hiT.querySelectorAll(".hl")];
   const vw = document.documentElement.clientWidth, W = vw - 2 * Math.max(vw * .05, 18);
-  lines.forEach(l => l.style.fontSize = "100px");
+  lines.forEach(l => { l.style.fontSize = "100px"; l.style.width = ""; });
   const one = Math.min(...lines.map(l => 100 * W / l.scrollWidth)); // one size for all lines: the longest fills the width
   let sizes = lines.map(() => one);
   const tall = sizes.reduce((a, s) => a + s * 1.02, 0), room = innerHeight * .72;
   if (tall > room) sizes = sizes.map(s => s * room / tall);
   lines.forEach((l, k) => l.style.fontSize = sizes[k].toFixed(2) + "px");
+  // justified: every line spans the same width, its first and last words lined up with the other lines'
+  const span = Math.max(...lines.map(l => l.scrollWidth));
+  lines.forEach(l => l.style.width = span + "px");
 }
 addEventListener("resize", fitHero);
 document.fonts && document.fonts.ready.then(fitHero);

@@ -442,7 +442,7 @@ html, body, *, *::before, *::after{
 }
 @media (hover:none){#fcur{display:none}}
 /* the greeting: a bold sans line and a serif line, the same width, with keyboard keys set between the words */
-.hiT .hl{display:block;width:max-content;margin:0 auto;line-height:1}
+.hiT .hl{display:flex;justify-content:space-between;align-items:baseline;column-gap:.24em;white-space:nowrap;width:max-content;margin:0 auto;line-height:1}
 .hiT .hl.sans{font-family:var(--grotesk);font-weight:700;letter-spacing:-.045em}
 .hiT .hl:not(.sans){letter-spacing:-.025em}
 .hiT .hw{position:relative;z-index:2}
