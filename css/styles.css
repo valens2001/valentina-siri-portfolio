@@ -473,3 +473,4 @@ body.hiIn .kin img{transform:translate(-50%,-38%) rotate(var(--r));opacity:1}
 .grid.uni[data-set=ai] .carousel:nth-last-child(2){grid-column:2}
 .grid.uni[data-set=ai] .carousel:last-child{grid-column:3}
 @media (max-width:700px){.grid.uni[data-set=ai] .carousel:nth-last-child(2),.grid.uni[data-set=ai] .carousel:last-child{grid-column:auto}}
+.social .ico-be{width:1.35em;height:1.35em;margin:0 -.1em}
