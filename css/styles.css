@@ -492,6 +492,6 @@ body.hiIn .hpic img{transform:rotate(-3deg);opacity:1}
 #galNm{padding-top:.22em;margin-top:-.22em} /* room for the tops of the i's inside the reveal mask */
 /* the foot of the name sinks below the gallery's edge, so the letters run straight into the light band (no photo showing in the gaps at the bottom of the letters) */
 #galNm{margin-bottom:-.085em}
-#galNm{will-change:transform}
+#galNm span{will-change:transform,translate}
 .gal .galName .caps{translate:0 calc(var(--sunk,0) * 30px)}
-body.galIn .gal .galName .caps{opacity:calc(.9 - var(--sunk,0) * .9)}
+.gal .galName .caps{filter:opacity(calc(1 - var(--sunk,0)))}

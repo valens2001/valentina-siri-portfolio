@@ -562,14 +562,17 @@ function fitGalName(){
   b.style.fontSize = (100 * avail / w).toFixed(2) + "px";
 }
 addEventListener("resize", fitGalName);
-/* scrolling down, the name sinks behind the light band that rises under it */
+/* scrolling down, the letters sink one after another behind the light band (a quick cascade), then "created by" goes */
 {
   const nm = $("#galNm"), g = $("#gal");
   const sink = () => {
     if (!nm || document.body.dataset.view !== "home") return;
-    const y = Math.max(0, Math.min(scrollY * .75, nm.offsetHeight * 1.1));
-    nm.style.transform = y ? `translateY(${y.toFixed(1)}px)` : "";
-    g.style.setProperty("--sunk", Math.min(1, y / (nm.offsetHeight * .5)).toFixed(3));
+    const T = Math.max(0, scrollY) / (innerHeight * .45) * 2.1, cl = v => Math.max(0, Math.min(1, v));
+    nm.querySelectorAll("span").forEach((s, k) => {
+      const p = cl(T - k * .06);
+      s.style.translate = p ? `0 ${(p * p * 1.05).toFixed(3)}em` : "";
+    });
+    g.style.setProperty("--sunk", cl((T - 1.55) / .45).toFixed(3));
   };
   addEventListener("scroll", () => requestAnimationFrame(sink), {passive: true});
 }
