@@ -243,7 +243,7 @@ body.galTop .bar{opacity:0;transform:translate(-50%,-20px);pointer-events:none}
 .start:focus-visible{outline:2px solid var(--ink);outline-offset:4px}
 .gal.split .start{opacity:0;transform:translate(-50%,-50%) scale(.85)}
 /* 2. the greeting: as wide as the screen */
-.hi{position:relative;min-height:0;display:flex;align-items:center;justify-content:center;padding:calc(var(--bar) + 9vh) 0 9vh;overflow:hidden}
+.hi{position:relative;min-height:0;display:flex;align-items:center;justify-content:center;padding:10vh 0;overflow:hidden}
 .hiT{margin:0;width:100%;text-align:center;font:400 100px/.96 var(--serif);letter-spacing:-.035em;transform-style:preserve-3d;will-change:transform}
 .hl{display:block;white-space:nowrap;width:max-content;margin:0 auto}
 .hiT.just{padding:0 max(6vw,20px)}
@@ -474,3 +474,8 @@ body.hiIn .kin img{transform:translate(-50%,-38%) rotate(var(--r));opacity:1}
 .grid.uni[data-set=ai] .carousel:last-child{grid-column:3}
 @media (max-width:700px){.grid.uni[data-set=ai] .carousel:nth-last-child(2),.grid.uni[data-set=ai] .carousel:last-child{grid-column:auto}}
 .social .ico-be{width:1.35em;height:1.35em;margin:0 -.1em}
+/* the little photo from the About page, above the greeting */
+.hpic{display:block;width:max-content;margin:0 auto calc(var(--fs, 100px) * .16)}
+.hpic img{display:block;height:calc(var(--fs, 100px) * 1.05);width:auto;aspect-ratio:1.2;object-fit:cover;border-radius:calc(var(--fs, 100px) * .1);
+  transform:scale(.3) rotate(-8deg);opacity:0;transition:transform 1s cubic-bezier(.3,1.4,.4,1),opacity .5s;transition-delay:.25s}
+body.hiIn .hpic img{transform:rotate(-3deg);opacity:1}

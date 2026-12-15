@@ -571,7 +571,7 @@ addEventListener("scroll", barTop, {passive: true});
 function renderHero(){
   let i = 0;
   const key = (name, cls) => { const k = HOME.keys[name]; return k ? `<img class="${cls}" src="img/keys/${esc(name)}.png" alt="" style="--s:${k.s};--r:${k.r}deg">` : ""; };
-  hiT.innerHTML = tr(HOME.hero).split("/").map(line => {
+  hiT.innerHTML = (HOME.heroPic ? `<span class="hpic"><img src="${esc(HOME.heroPic)}" alt=""></span>` : "") + tr(HOME.hero).split("/").map(line => {
     line = line.trim();
     const sans = line[0] === "#"; if (sans) line = line.slice(1);
     return `<span class="hl${sans ? " sans" : ""}">${line.split(/\s+/).map(tok => {
@@ -590,9 +590,10 @@ function fitHero(){
   lines.forEach(l => { l.style.fontSize = "100px"; l.style.width = ""; });
   const one = Math.min(...lines.map(l => 100 * W / l.scrollWidth)); // one size for all lines: the longest fills the width
   let sizes = lines.map(() => one);
-  const tall = sizes.reduce((a, s) => a + s * 1.02, 0), room = innerHeight * .72;
+  const tall = sizes.reduce((a, s) => a + s * 1.02, HOME.heroPic ? sizes[0] * 1.25 : 0), room = innerHeight * .78;
   if (tall > room) sizes = sizes.map(s => s * room / tall);
   lines.forEach((l, k) => l.style.fontSize = sizes[k].toFixed(2) + "px");
+  hiT.style.setProperty("--fs", sizes[0].toFixed(2) + "px"); // the photo above follows the size of the words
   // justified: every line spans the same width, its first and last words lined up with the other lines'
   const span = Math.max(...lines.map(l => l.scrollWidth));
   lines.forEach(l => l.style.width = span + "px");
