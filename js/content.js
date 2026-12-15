@@ -7,9 +7,9 @@
 
 /* Interface text in both languages */
 const UI = {
-  en: {navGd:"Graphic Design", navMv:"Motion & Video Editing", navAbout:"About me", next:"Next project", more:"See more", seeProject:"See project", start:"Start", services:"Services", myWork:"My work", navContact:"Contact", featured:"Featured projects", seeAll:"See all", work:"Work", watch:"Watch video ↗", close:"Close", all:"All", credit:"[Created by]", together:"Let's work together!",
+  en: {navGd:"Graphic Design", navMv:"Motion & Video Editing", navAbout:"About me", next:"Next project", more:"See more", seeProject:"See project", start:"Start", services:"Services", myWork:"My work", navContact:"Contact", featured:"Featured projects", seeAll:"See all", work:"Work", watch:"Watch video ↗︎", close:"Close", all:"All", credit:"[Created by]", together:"Let's work together!",
        lAbout:"About", lExp:"Experience", lEdu:"Education", lCourses:"Courses", lTools:"Tools", lLang:"Languages", present:"Present"},
-  es: {navGd:"Diseño Gráfico", navMv:"Motion & Edición de Video", navAbout:"Sobre mí", next:"Siguiente proyecto", more:"Ver más", seeProject:"Ver proyecto", start:"Comenzar", services:"Servicios", myWork:"Mi trabajo", navContact:"Contacto", featured:"Proyectos destacados", seeAll:"Ver todos", work:"Trabajos", watch:"Ver video ↗", close:"Cerrar", all:"Todo", credit:"[Creado por]", together:"¡Trabajemos juntos!",
+  es: {navGd:"Diseño Gráfico", navMv:"Motion & Edición de Video", navAbout:"Sobre mí", next:"Siguiente proyecto", more:"Ver más", seeProject:"Ver proyecto", start:"Comenzar", services:"Servicios", myWork:"Mi trabajo", navContact:"Contacto", featured:"Proyectos destacados", seeAll:"Ver todos", work:"Trabajos", watch:"Ver video ↗︎", close:"Cerrar", all:"Todo", credit:"[Creado por]", together:"¡Trabajemos juntos!",
        lAbout:"Sobre mí", lExp:"Experiencia", lEdu:"Estudios", lCourses:"Cursos", lTools:"Herramientas", lLang:"Idiomas", present:"Actualidad"}
 };
 

@@ -503,3 +503,23 @@ body.hiIn .hpic img{transform:rotate(-3deg);opacity:1}
 }
 .vcard .vmore b,.pcard .vmore b,.carousel .vmore b{flex:none;white-space:nowrap}
 .carousel a.vmore:hover i{transform:translateX(5px)}
+/* phones: the service filters slide sideways under a finger (no blur behind them, which can stop the sideways scroll on iPhone) */
+@media (max-width:860px){
+  .works .filters{-webkit-backdrop-filter:none;backdrop-filter:none;background:color-mix(in srgb,var(--bg) 94%,transparent);
+    overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;touch-action:pan-x pan-y;overscroll-behavior-x:contain}
+  .works .filters .pill{flex:none;touch-action:pan-x pan-y}
+}
+/* phones: the closed menu must not catch touches meant for what lies under it (the service filters) */
+@media (max-width:860px){
+  .bar:not(.open) .pills{visibility:hidden;transition:opacity .3s,transform .3s,visibility 0s .3s}
+  .bar:not(.open) .pills *{pointer-events:none!important}
+}
+.arr{display:inline-block;width:.78em;height:.78em;margin-right:.32em;vertical-align:-.02em;flex:none}
+.fcA .arr{width:1em;height:1em;margin:0}
+/* about on a phone: one long column, every label and every text on the same two lines */
+@media (max-width:700px){
+  .about .stack.grow{font-size:14px!important;line-height:1.32}
+  .about .blk,.about .stack.grow .blk{grid-template-columns:84px minmax(0,1fr);gap:0 10px}
+  .about .bio p{max-width:none}
+  .about .info{transform:none!important}
+}

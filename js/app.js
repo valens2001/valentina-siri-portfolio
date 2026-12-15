@@ -1,3 +1,5 @@
+/* a drawn arrow: phones would otherwise show ↗ as an emoji */
+const ARR = `<svg class="arr" viewBox="0 0 10 10" aria-hidden="true"><path d="M2.2 7.8 7.6 2.4M3.4 2.2h4.4v4.4" fill="none" stroke="currentColor" stroke-width="1.1"/></svg>`;
 /* Funcionamiento de la página (animaciones, filtros, idiomas, páginas de proyecto).
    Normalmente no hace falta tocar este archivo: el contenido está en content.js */
 {
@@ -26,7 +28,7 @@ function workCard(w, i, href){
       <div class="over">${href
         ? `<span class="tags">${String(tr(w.s)).split("/").map(t => `<span>${esc(t.trim())}</span>`).join("")}</span>` // service pages: the tags as labels; the name is under the picture
         : `<b>${esc(tr(w.t))}</b><small>${esc(tr(w.s))}</small>`}</div>
-    </div>${href ? `<div class="vmore"><span>${esc(tr(w.t))}</span><b>${esc(UI[lang].seeProject)} <i aria-hidden="true">→</i></b></div>` : ""}</a>`;
+    </div>${href ? `<div class="vmore"><span>${esc(tr(w.t))}</span><b>${esc(UI[lang].seeProject)} <i aria-hidden="true">→︎</i></b></div>` : ""}</a>`;
 }
 function videoCard(it){
   let media, w, h, title, more;
@@ -44,13 +46,13 @@ function videoCard(it){
     media = `<video src="img/p/${esc(it.v)}" poster="img/p/${esc(it.v.replace(/\.\w+$/, "-poster.jpg"))}" controls playsinline preload="none"></video>`;
   }
   return `<div class="card vcard" data-ar="${w}/${h}"><div class="thumb${w > h ? " wide" : ""}" style="aspect-ratio:${w}/${h}">${media}</div>
-    <a class="vmore" href="${esc(more)}" aria-label="${esc(title)} — ${esc(UI[lang].more)}" title="${esc(UI[lang].more)}"><span>${esc(title)}</span><b>${esc(UI[lang].seeProject)} <i aria-hidden="true">→</i></b></a></div>`;
+    <a class="vmore" href="${esc(more)}" aria-label="${esc(title)} — ${esc(UI[lang].more)}" title="${esc(UI[lang].more)}"><span>${esc(title)}</span><b>${esc(UI[lang].seeProject)} <i aria-hidden="true">→︎</i></b></a></div>`;
 }
 /* a picture from a project, its title and a "+", opening that part of the project */
 function photoCard(it){
   return `<a class="card pcard" href="${esc(it.link)}" data-ar="4/3" aria-label="${esc(tr(it.t))}">
     <div class="thumb" style="aspect-ratio:4/3"><img src="img/p/${esc(it.ph)}" alt="" loading="lazy"></div>
-    <div class="vmore"><span>${esc(tr(it.t))}</span><b>${esc(UI[lang].seeProject)} <i aria-hidden="true">→</i></b></div></a>`;
+    <div class="vmore"><span>${esc(tr(it.t))}</span><b>${esc(UI[lang].seeProject)} <i aria-hidden="true">→︎</i></b></div></a>`;
 }
 /* a carousel of a project's photos: moves on by itself every few seconds, arrows to move it by hand */
 function carouselCard(it){
@@ -58,8 +60,8 @@ function carouselCard(it){
   return `<div class="card pcard carousel" data-ar="4/5" data-i="0">
     <div class="thumb" style="aspect-ratio:4/5"><a class="ctrack" href="${esc(it.link)}" aria-label="${esc(tr(it.t))}">${pics}</a>
       <button class="cbtn prev" type="button" aria-label="${lang === "es" ? "Anterior" : "Previous"}">←</button>
-      <button class="cbtn next" type="button" aria-label="${lang === "es" ? "Siguiente" : "Next"}">→</button></div>
-    <a class="vmore" href="${esc(it.link)}"><span>${esc(tr(it.t))}</span><b>${esc(UI[lang].seeProject)} <i aria-hidden="true">→</i></b></a></div>`;
+      <button class="cbtn next" type="button" aria-label="${lang === "es" ? "Siguiente" : "Next"}">→︎</button></div>
+    <a class="vmore" href="${esc(it.link)}"><span>${esc(tr(it.t))}</span><b>${esc(UI[lang].seeProject)} <i aria-hidden="true">→︎</i></b></a></div>`;
 }
 function carGo(c, step){
   const tr8 = c.querySelector(".ctrack"), imgs = tr8.children;
@@ -239,7 +241,12 @@ setTimeout(start, 1800);
 /* routes: home, #graphic-design, #motion, #about */
 let active = null; // no filter selected = everything in the section
 function renderFilters(route){
-  filtersEl.innerHTML = route && route.filters ? route.filters.map(([k,l]) => `<button class="pill" data-f="${k}" aria-pressed="${k === active}">${esc(tr(l))}</button>`).join("") : "";
+  const keep = filtersEl.scrollLeft;
+  filtersEl.innerHTML = route && route.filters ? route.filters.map(([k,l]) => `<button class="pill" type="button" data-f="${k}" aria-pressed="${k === active}">${esc(tr(l))}</button>`).join("") : "";
+  filtersEl.scrollLeft = keep;
+  // on a phone the row scrolls sideways: bring the chosen filter into view
+  const on = filtersEl.querySelector('[aria-pressed="true"]');
+  if (on && filtersEl.scrollWidth > filtersEl.clientWidth) filtersEl.scrollTo({left: on.offsetLeft - (filtersEl.clientWidth - on.offsetWidth) / 2, behavior: "instant"});
 }
 function applyFilter(route){
   buildCards(route && route.svc && active && SERVICE_ITEMS[active] ? active : "");
@@ -678,7 +685,7 @@ let setW = 0, drift = 0, fLast = 0, fRaf = 0, push = 0;
 function renderFeatured(){
   const one = FEATURED.map(f => `<a class="fc" href="${esc(f.url)}"${f.logo ? ` data-logo="${esc(f.logo)}"` : ""} style="--ar:${(f.w / f.h).toFixed(4)}" draggable="false">
     <img src="${himg(f.img)}" width="${f.w}" height="${f.h}" alt="" loading="lazy" draggable="false">
-    <span class="fcI"><b>${esc(tr(f.t))}</b> — ${esc(tr(f.s))}</span><span class="fcA" aria-hidden="true">↗</span></a>`).join("");
+    <span class="fcI"><b>${esc(tr(f.t))}</b> — ${esc(tr(f.s))}</span><span class="fcA" aria-hidden="true">${ARR}</span></a>`).join("");
   track.innerHTML = one + one + one; // repeated, so it can keep going round
   track.querySelectorAll(".fc").forEach((a, i) => { if (i >= FEATURED.length) { a.setAttribute("aria-hidden", "true"); a.tabIndex = -1; } });
 }
@@ -767,9 +774,9 @@ function renderAbout(){
   $("#exp").innerHTML = EXPERIENCE.map(x => {
     const s = tr(x.start), e = x.end === null ? u.present : tr(x.end);
     const dates = s && e ? `${s} – ${e}` : (s || "");
-    return `<li><b>↗ ${esc(x.co)}</b>${tr(x.role) ? `<span>${esc(tr(x.role))}</span>` : ""}${dates ? `<span class="dt">${esc(dates)}</span>` : ""}</li>`;
+    return `<li><b>${ARR}${esc(x.co)}</b>${tr(x.role) ? `<span>${esc(tr(x.role))}</span>` : ""}${dates ? `<span class="dt">${esc(dates)}</span>` : ""}</li>`;
   }).join("");
-  $("#edu").innerHTML = EDUCATION.map(x => `<li><b>↗ ${esc(x.school)}</b><span>${esc(tr(x.what))}</span>${tr(x.when) ? `<span class="dt">${esc(tr(x.when))}</span>` : ""}</li>`).join("");
+  $("#edu").innerHTML = EDUCATION.map(x => `<li><b>${ARR}${esc(x.school)}</b><span>${esc(tr(x.what))}</span>${tr(x.when) ? `<span class="dt">${esc(tr(x.when))}</span>` : ""}</li>`).join("");
   $("#coursesBlk").hidden = !COURSES.length;
   $("#courses").innerHTML = COURSES.map(x => `<li><b>${esc(tr(x.name))}</b>${x.by ? `<span>${esc(x.by)}</span>` : ""}${tr(x.when) ? `<span class="dt">${esc(tr(x.when))}</span>` : ""}</li>`).join("");
   $("#tools").innerHTML = TOOLS.map(t => `<li>${esc(t)}</li>`).join("");
