@@ -467,3 +467,9 @@ body.hiIn .kin img{transform:translate(-50%,-38%) rotate(var(--r));opacity:1}
 @media (hover:none){.cbtn{opacity:.85;width:34px;height:34px;margin-top:-17px}}
 .carousel a.vmore:hover i,.carousel a.vmore:hover .vplus{transform:rotate(90deg)}
 .carousel:hover .thumb img{opacity:1}
+/* the photo carousels show one photo at a time, the same width as a video, side by side in the middle of the row */
+.grid.uni .carousel .thumb{aspect-ratio:4/5!important}
+.grid.uni[data-set=ai] .carousel{grid-column:auto}
+.grid.uni[data-set=ai] .carousel:nth-last-child(2){grid-column:2}
+.grid.uni[data-set=ai] .carousel:last-child{grid-column:3}
+@media (max-width:700px){.grid.uni[data-set=ai] .carousel:nth-last-child(2),.grid.uni[data-set=ai] .carousel:last-child{grid-column:auto}}

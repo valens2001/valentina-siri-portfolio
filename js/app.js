@@ -55,8 +55,8 @@ function photoCard(it){
 /* a carousel of a project's photos: moves on by itself every few seconds, arrows to move it by hand */
 function carouselCard(it){
   const pics = Array.from({length: it.n}, (_, k) => `<img src="img/ai/${esc(it.photos)}/${k + 1}.jpg" alt="" loading="lazy" width="1080" height="1350">`).join("");
-  return `<div class="card pcard carousel" data-ar="4/3" data-i="0">
-    <div class="thumb" style="aspect-ratio:4/3"><a class="ctrack" href="${esc(it.link)}" aria-label="${esc(tr(it.t))}">${pics}</a>
+  return `<div class="card pcard carousel" data-ar="4/5" data-i="0">
+    <div class="thumb" style="aspect-ratio:4/5"><a class="ctrack" href="${esc(it.link)}" aria-label="${esc(tr(it.t))}">${pics}</a>
       <button class="cbtn prev" type="button" aria-label="${lang === "es" ? "Anterior" : "Previous"}">←</button>
       <button class="cbtn next" type="button" aria-label="${lang === "es" ? "Siguiente" : "Next"}">→</button></div>
     <a class="vmore" href="${esc(it.link)}"><span>${esc(tr(it.t))}</span><b class="vplus" aria-hidden="true"></b></a></div>`;
