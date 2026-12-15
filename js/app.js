@@ -562,6 +562,17 @@ function fitGalName(){
   b.style.fontSize = (100 * avail / w).toFixed(2) + "px";
 }
 addEventListener("resize", fitGalName);
+/* scrolling down, the name sinks behind the light band that rises under it */
+{
+  const nm = $("#galNm"), g = $("#gal");
+  const sink = () => {
+    if (!nm || document.body.dataset.view !== "home") return;
+    const y = Math.max(0, Math.min(scrollY * .75, nm.offsetHeight * 1.1));
+    nm.style.transform = y ? `translateY(${y.toFixed(1)}px)` : "";
+    g.style.setProperty("--sunk", Math.min(1, y / (nm.offsetHeight * .5)).toFixed(3));
+  };
+  addEventListener("scroll", () => requestAnimationFrame(sink), {passive: true});
+}
 document.fonts && document.fonts.ready.then(fitGalName);
 /* the bar stays out of the way while the opening pictures fill the screen */
 function barTop(){ document.body.classList.toggle("galTop", document.body.dataset.view === "home" && scrollY < innerHeight * .55); }
