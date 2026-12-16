@@ -120,7 +120,7 @@ const SERVICE_ITEMS = {
     {photos:"heytruffle", n:13, t:"heytruffle - AI Photography", link:"#p-heytruffle"},
     {photos:"yafu", n:10, t:"YAFU - AI Photography", link:"#p-yafu"},
   ],
-  graphic: [{p:"franki"}, {p:"cineclub"}, {p:"crudda"}, {p:"dosel"}, {p:"heytruffle"}, {p:"nexus"}, {p:"yafu"}],
+  graphic: [{p:"crudda"}, {p:"heytruffle"}, {p:"yafu"}, {p:"franki"}, {p:"dosel"}, {p:"nexus"}, {p:"cineclub"}],
   personal: [{p:"nexus"}, {p:"dosel"}, {p:"cineclub"}],
 };
 const HOME = {
